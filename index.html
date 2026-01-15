@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по физике - Давление</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --text-primary: #e0e0e0;
+            --text-secondary: #888;
+            --neon-cyan: #00f0ff;
+            --neon-cyan-glow: 0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 40px #00f0ff;
+            --neon-cyan-soft: 0 0 5px rgba(0, 240, 255, 0.5);
+            --border-color: #2a2a3a;
+            --danger: #ff4757;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 8px;
+            color: var(--neon-cyan);
+            text-shadow: var(--neon-cyan-soft);
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+            caret-color: var(--neon-cyan);
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: var(--neon-cyan-soft);
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 40px;
+        }
+
+        .row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px 24px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            margin-top: 12px;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: transparent;
+            border-color: var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .btn-primary.active {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: var(--neon-cyan-glow);
+            text-shadow: var(--neon-cyan-soft);
+        }
+
+        .btn-primary:not(:disabled):hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .disclaimer {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid var(--danger);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .disclaimer h3 {
+            color: var(--danger);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .disclaimer ul {
+            list-style: none;
+            color: var(--text-secondary);
+        }
+
+        .disclaimer li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .disclaimer li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--danger);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Quiz Section */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .question-counter {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .timer {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--neon-cyan);
+            text-shadow: var(--neon-cyan-soft);
+        }
+
+        .timer.warning {
+            color: var(--danger);
+            text-shadow: 0 0 10px var(--danger);
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--bg-secondary);
+            border-radius: 2px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--neon-cyan);
+            box-shadow: var(--neon-cyan-soft);
+            transition: width 0.3s;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option {
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+
+        .option:hover {
+            border-color: rgba(0, 240, 255, 0.3);
+        }
+
+        .option.selected {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: var(--neon-cyan-glow);
+            text-shadow: var(--neon-cyan-soft);
+        }
+
+        .input-answer {
+            margin-bottom: 24px;
+        }
+
+        .input-answer input {
+            font-size: 18px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .input-hint {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Results */
+        .results-card {
+            text-align: center;
+        }
+
+        .results-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .results-score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-shadow: var(--neon-cyan-glow);
+            margin-bottom: 8px;
+        }
+
+        .results-label {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .results-details {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: left;
+        }
+
+        .results-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .results-row:last-child {
+            border-bottom: none;
+        }
+
+        .results-row span:first-child {
+            color: var(--text-secondary);
+        }
+
+        .attempt-warning {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .sending-status {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .sending-status.success {
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--neon-cyan);
+        }
+
+        .sending-status.error {
+            background: rgba(255, 71, 87, 0.1);
+            color: var(--danger);
+        }
+
+        .sending-status.pending {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 16px;
+            }
+
+            .card {
+                padding: 24px 20px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .question-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Registration Screen -->
+        <div id="registration-screen" class="card">
+            <h1>Тест по физике</h1>
+            <h2>Давление в жидкостях и газах, сообщающиеся сосуды</h2>
+
+            <div class="disclaimer">
+                <h3>⚠️ Важная информация</h3>
+                <ul>
+                    <li>На каждый вопрос даётся 1.5 минуты</li>
+                    <li>Всего 10 вопросов: 6 теоретических и 4 расчётных</li>
+                    <li>При сворачивании окна или переходе на другую вкладку тест будет завершён</li>
+                    <li>Вернуться к предыдущим вопросам нельзя</li>
+                    <li>Результаты отправляются автоматически</li>
+                </ul>
+            </div>
+
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="name">Фамилия и Имя</label>
+                    <input type="text" id="name" placeholder="Введите ФИ" required autocomplete="off">
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="class">Класс</label>
+                        <select id="class" required>
+                            <option value="">Выберите</option>
+                            <option value="7К">7К</option>
+                            <option value="7О">7О</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="variant">Вариант</label>
+                        <select id="variant" required>
+                            <option value="">Выберите</option>
+                            <option value="1">Вариант 1</option>
+                            <option value="2">Вариант 2</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="start-btn">Начать тест</button>
+            </form>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="card hidden">
+            <div class="quiz-header">
+                <span class="question-counter">Вопрос <span id="current-q">1</span> из 10</span>
+                <span class="timer" id="timer">01:30</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+
+            <div id="question-container">
+                <p class="question-text" id="question-text"></p>
+                <div class="options" id="options-container"></div>
+                <div class="input-answer hidden" id="input-container">
+                    <input type="number" id="numeric-answer" placeholder="Введите ответ" autocomplete="off">
+                    <p class="input-hint">Введите целое число</p>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="next-btn" disabled>Далее</button>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="card hidden">
+            <div class="results-card">
+                <div class="results-icon" id="results-icon">📊</div>
+                <div class="results-score" id="results-score">0/10</div>
+                <div class="results-label">Правильных ответов</div>
+
+                <div class="results-details" id="results-details"></div>
+
+                <div class="sending-status pending" id="sending-status">
+                    Отправка результатов...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Google Apps Script URL - замените на свой
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHlxTMBecaJvW4qAnnoJiE3CMomIB_zLhI6sAlAlDFxq2l_Bk0iGn-clLkybLu1fIjJw/exec';
+
+        // Questions database
+        const questionsDB = {
+            1: [
+                // Theoretical questions (6)
+                {
+                    type: 'theory',
+                    question: 'Что утверждает закон Паскаля?',
+                    options: [
+                        'Давление передаётся только в направлении действия силы',
+                        'Давление, производимое на жидкость или газ, передаётся во все точки одинаково',
+                        'Давление увеличивается с глубиной',
+                        'Давление зависит только от формы сосуда'
+                    ],
+                    correct: 1
+                },
+                {
+                    type: 'theory',
+                    question: 'В сообщающихся сосудах однородная жидкость устанавливается:',
+                    options: [
+                        'На разных уровнях в зависимости от формы сосудов',
+                        'На одинаковом уровне независимо от формы сосудов',
+                        'Выше в более узком сосуде',
+                        'Ниже в более широком сосуде'
+                    ],
+                    correct: 1
+                },
+                {
+                    type: 'theory',
+                    question: 'От чего зависит давление жидкости на дно сосуда?',
+                    options: [
+                        'От формы сосуда',
+                        'От площади дна',
+                        'От высоты столба жидкости и её плотности',
+                        'От объёма жидкости'
+                    ],
+                    correct: 2
+                },
+                {
+                    type: 'theory',
+                    question: 'Как изменится давление на дно сосуда, если высоту столба жидкости увеличить в 2 раза?',
+                    options: [
+                        'Не изменится',
+                        'Увеличится в 2 раза',
+                        'Увеличится в 4 раза',
+                        'Уменьшится в 2 раза'
+                    ],
+                    correct: 1
+                },
+                {
+                    type: 'theory',
+                    question: 'Какая единица измерения давления в системе СИ?',
+                    options: [
+                        'Ньютон (Н)',
+                        'Джоуль (Дж)',
+                        'Паскаль (Па)',
+                        'Ватт (Вт)'
+                    ],
+                    correct: 2
+                },
+                {
+                    type: 'theory',
+                    question: 'Что произойдёт с давлением в жидкости, если её плотность увеличить в 3 раза при той же глубине?',
+                    options: [
+                        'Увеличится в 3 раза',
+                        'Уменьшится в 3 раза',
+                        'Увеличится в 9 раз',
+                        'Не изменится'
+                    ],
+                    correct: 0
+                },
+                // Calculation questions (4)
+                {
+                    type: 'calc',
+                    question: 'Найдите давление воды на глубине 5 м. Ответ в Па. (ρ воды = 1000 кг/м³, g = 10 м/с²)',
+                    correct: 50000
+                },
+                {
+                    type: 'calc',
+                    question: 'На какой глубине давление воды равно 200 000 Па? Ответ в метрах. (ρ воды = 1000 кг/м³, g = 10 м/с²)',
+                    correct: 20
+                },
+                {
+                    type: 'calc',
+                    question: 'В сообщающихся сосудах высота столба воды 20 см, а высота столба масла 25 см. Найдите плотность масла. Ответ в кг/м³. (ρ воды = 1000 кг/м³)',
+                    correct: 800
+                },
+                {
+                    type: 'calc',
+                    question: 'Какова плотность жидкости, если на глубине 4 м давление равно 32 000 Па? Ответ в кг/м³. (g = 10 м/с²)',
+                    correct: 800
+                }
+            ],
+            2: [
+                // Theoretical questions (6)
+                {
+                    type: 'theory',
+                    question: 'Закон Паскаля справедлив для:',
+                    options: [
+                        'Только для жидкостей',
+                        'Только для газов',
+                        'Для жидкостей и газов',
+                        'Только для твёрдых тел'
+                    ],
+                    correct: 2
+                },
+                {
+                    type: 'theory',
+                    question: 'Если в сообщающиеся сосуды налить разные жидкости, то выше установится жидкость:',
+                    options: [
+                        'С большей плотностью',
+                        'С меньшей плотностью',
+                        'Обе на одном уровне',
+                        'Зависит от формы сосуда'
+                    ],
+                    correct: 1
+                },
+                {
+                    type: 'theory',
+                    question: 'Давление жидкости на дно сосуда НЕ зависит от:',
+                    options: [
+                        'Высоты столба жидкости',
+                        'Плотности жидкости',
+                        'Площади дна сосуда',
+                        'Ускорения свободного падения'
+                    ],
+                    correct: 2
+                },
+                {
+                    type: 'theory',
+                    question: 'Как изменится давление на дно, если плотность жидкости уменьшить в 2 раза при той же высоте?',
+                    options: [
+                        'Увеличится в 2 раза',
+                        'Уменьшится в 2 раза',
+                        'Не изменится',
+                        'Уменьшится в 4 раза'
+                    ],
+                    correct: 1
+                },
+                {
+                    type: 'theory',
+                    question: '1 Па равен:',
+                    options: [
+                        '1 Н/м',
+                        '1 Н/м²',
+                        '1 Н·м',
+                        '1 кг/м³'
+                    ],
+                    correct: 1
+                },
+                {
+                    type: 'theory',
+                    question: 'Гидростатическое давление на глубине h рассчитывается по формуле:',
+                    options: [
+                        'p = mg',
+                        'p = F/S',
+                        'p = ρgh',
+                        'p = ρV'
+                    ],
+                    correct: 2
+                },
+                // Calculation questions (4)
+                {
+                    type: 'calc',
+                    question: 'Найдите давление воды на глубине 8 м. Ответ в Па. (ρ воды = 1000 кг/м³, g = 10 м/с²)',
+                    correct: 80000
+                },
+                {
+                    type: 'calc',
+                    question: 'На какой глубине давление воды равно 150 000 Па? Ответ в метрах. (ρ воды = 1000 кг/м³, g = 10 м/с²)',
+                    correct: 15
+                },
+                {
+                    type: 'calc',
+                    question: 'В сообщающихся сосудах высота столба воды 15 см, а высота столба керосина 20 см. Найдите плотность керосина. Ответ в кг/м³. (ρ воды = 1000 кг/м³)',
+                    correct: 750
+                },
+                {
+                    type: 'calc',
+                    question: 'Какова плотность жидкости, если на глубине 5 м давление равно 45 000 Па? Ответ в кг/м³. (g = 10 м/с²)',
+                    correct: 900
+                }
+            ]
+        };
+
+        // State
+        let state = {
+            name: '',
+            class: '',
+            variant: '',
+            currentQuestion: 0,
+            answers: [],
+            score: 0,
+            isAttempt: false,
+            questions: [],
+            timerInterval: null,
+            timeLeft: 90,
+            selectedOption: null,
+            testCompleted: false
+        };
+
+        // DOM Elements
+        const registrationScreen = document.getElementById('registration-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const registrationForm = document.getElementById('registration-form');
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const timerEl = document.getElementById('timer');
+        const progressEl = document.getElementById('progress');
+        const currentQEl = document.getElementById('current-q');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const inputContainer = document.getElementById('input-container');
+        const numericAnswer = document.getElementById('numeric-answer');
+
+        // Check form validity for start button glow
+        function checkFormValidity() {
+            const name = document.getElementById('name').value.trim();
+            const classVal = document.getElementById('class').value;
+            const variant = document.getElementById('variant').value;
+            
+            if (name && classVal && variant) {
+                startBtn.classList.add('active');
+            } else {
+                startBtn.classList.remove('active');
+            }
+        }
+
+        document.getElementById('name').addEventListener('input', checkFormValidity);
+        document.getElementById('class').addEventListener('change', checkFormValidity);
+        document.getElementById('variant').addEventListener('change', checkFormValidity);
+
+        // Registration form submit
+        registrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            state.name = document.getElementById('name').value.trim();
+            state.class = document.getElementById('class').value;
+            state.variant = document.getElementById('variant').value;
+            state.questions = [...questionsDB[state.variant]];
+            
+            registrationScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            
+            startAntiCheat();
+            showQuestion();
+        });
+
+        // Anti-cheat system
+        function startAntiCheat() {
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            window.addEventListener('blur', handleBlur);
+        }
+
+        function handleVisibilityChange() {
+            if (document.hidden && !state.testCompleted) {
+                endTestAsAttempt();
+            }
+        }
+
+        function handleBlur() {
+            if (!state.testCompleted) {
+                endTestAsAttempt();
+            }
+        }
+
+        function endTestAsAttempt() {
+            state.isAttempt = true;
+            state.testCompleted = true;
+            clearInterval(state.timerInterval);
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+            window.removeEventListener('blur', handleBlur);
+            showResults();
+        }
+
+        // Timer
+        function startTimer() {
+            state.timeLeft = 90;
+            updateTimerDisplay();
+            
+            state.timerInterval = setInterval(() => {
+                state.timeLeft--;
+                updateTimerDisplay();
+                
+                if (state.timeLeft <= 0) {
+                    clearInterval(state.timerInterval);
+                    goToNextQuestion();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(state.timeLeft / 60);
+            const seconds = state.timeLeft % 60;
+            timerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            
+            if (state.timeLeft <= 30) {
+                timerEl.classList.add('warning');
+            } else {
+                timerEl.classList.remove('warning');
+            }
+        }
+
+        // Question display
+        function showQuestion() {
+            state.selectedOption = null;
+            nextBtn.disabled = true;
+            nextBtn.classList.remove('active');
+            
+            const q = state.questions[state.currentQuestion];
+            currentQEl.textContent = state.currentQuestion + 1;
+            progressEl.style.width = `${((state.currentQuestion + 1) / 10) * 100}%`;
+            questionTextEl.textContent = q.question;
+            
+            if (q.type === 'theory') {
+                optionsContainer.classList.remove('hidden');
+                inputContainer.classList.add('hidden');
+                optionsContainer.innerHTML = '';
+                
+                q.options.forEach((opt, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'option';
+                    div.textContent = opt;
+                    div.addEventListener('click', () => selectOption(idx, div));
+                    optionsContainer.appendChild(div);
+                });
+            } else {
+                optionsContainer.classList.add('hidden');
+                inputContainer.classList.remove('hidden');
+                numericAnswer.value = '';
+            }
+            
+            startTimer();
+        }
+
+        // Option selection
+        function selectOption(idx, element) {
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            state.selectedOption = idx;
+            nextBtn.disabled = false;
+            nextBtn.classList.add('active');
+        }
+
+        // Numeric input handling
+        numericAnswer.addEventListener('input', () => {
+            const val = numericAnswer.value.trim();
+            if (val !== '' && !isNaN(parseInt(val))) {
+                state.selectedOption = parseInt(val);
+                nextBtn.disabled = false;
+                nextBtn.classList.add('active');
+            } else {
+                state.selectedOption = null;
+                nextBtn.disabled = true;
+                nextBtn.classList.remove('active');
+            }
+        });
+
+        // Next button
+        nextBtn.addEventListener('click', goToNextQuestion);
+
+        function goToNextQuestion() {
+            clearInterval(state.timerInterval);
+            
+            // Save answer
+            const q = state.questions[state.currentQuestion];
+            if (q.type === 'theory') {
+                if (state.selectedOption === q.correct) {
+                    state.score++;
+                }
+            } else {
+                if (state.selectedOption === q.correct) {
+                    state.score++;
+                }
+            }
+            
+            state.currentQuestion++;
+            
+            if (state.currentQuestion >= 10) {
+                state.testCompleted = true;
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                window.removeEventListener('blur', handleBlur);
+                showResults();
+            } else {
+                showQuestion();
+            }
+        }
+
+        // Results
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+            
+            document.getElementById('results-score').textContent = `${state.score}/10`;
+            
+            const icon = document.getElementById('results-icon');
+            if (state.isAttempt) {
+                icon.textContent = '⚠️';
+            } else if (state.score >= 8) {
+                icon.textContent = '🏆';
+            } else if (state.score >= 5) {
+                icon.textContent = '👍';
+            } else {
+                icon.textContent = '📚';
+            }
+            
+            const details = document.getElementById('results-details');
+            details.innerHTML = `
+                <div class="results-row">
+                    <span>ФИ</span>
+                    <span>${state.name}</span>
+                </div>
+                <div class="results-row">
+                    <span>Класс</span>
+                    <span>${state.class}</span>
+                </div>
+                <div class="results-row">
+                    <span>Вариант</span>
+                    <span>${state.variant}</span>
+                </div>
+                <div class="results-row">
+                    <span>Баллы</span>
+                    <span>${state.score} из 10</span>
+                </div>
+                <div class="results-row">
+                    <span>Статус</span>
+                    <span class="${state.isAttempt ? 'attempt-warning' : ''}">${state.isAttempt ? 'Попытка (античит)' : 'Завершён'}</span>
+                </div>
+            `;
+            
+            sendResults();
+        }
+
+        // Send results to Google Apps Script
+        async function sendResults() {
+            const statusEl = document.getElementById('sending-status');
+            
+            const data = {
+                name: state.name,
+                class: state.class,
+                variant: state.variant,
+                score: state.score,
+                attempt: state.isAttempt ? 'Да' : 'Нет',
+                timestamp: new Date().toLocaleString('ru-RU')
+            };
+            
+            try {
+                if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL') {
+                    statusEl.textContent = 'Настройте URL Google Apps Script для отправки результатов';
+                    statusEl.className = 'sending-status error';
+                    console.log('Results data:', data);
+                    return;
+                }
+                
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                statusEl.textContent = 'Результаты успешно отправлены!';
+                statusEl.className = 'sending-status success';
+            } catch (error) {
+                statusEl.textContent = 'Ошибка отправки. Сообщите результаты учителю.';
+                statusEl.className = 'sending-status error';
+                console.error('Send error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
